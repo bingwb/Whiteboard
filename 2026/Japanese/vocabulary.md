@@ -1,4 +1,5 @@
 # 語彙 あ ア
+- [類語の使い分け](./synonyms.md)
 - [擬態語](./onomatopoeia.md)
 - [語構成・造語法](./wordFormation.md)
 - [標準日本語初級](./textElementary.md)
