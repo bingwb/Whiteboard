@@ -2,6 +2,6 @@
 - [語彙](./Japanese/vocabulary.md)
 - [語構成・造語法](./Japanese/wordFormation.md)
 - [標準日本語初級](./Japanese/textElementary.md)
-- [標準日本語中級](./Japanese/textIntermediate.md)
+- [標準日本語中級](./Japanese/text/textIntermediate/README.md)
 - [標準日本語上級](./Japanese/textAdvanced.md)
 - [1月](01.md)
