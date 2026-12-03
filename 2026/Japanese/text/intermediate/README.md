@@ -1,6 +1,8 @@
 # 標準日本語中級
 
-- [標準日本語中級](../../textIntermediate.md)
+[ホーム](../../README.md)
+
+[標準日本語中級（レガシー）](../../textIntermediate.md)
 
 ## <span id="toc">目次</span>
 - [第９課 トラブル イタリア旅行](09.md)
