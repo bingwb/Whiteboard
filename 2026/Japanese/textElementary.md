@@ -2,7 +2,7 @@
 
 - [語彙](./vocabulary.md)
 - [標準日本語中級](./textIntermediate.md)
-- [標準日本語上級](./textAdvanced.md)
+- [標準日本語上級](./text/advanced/README.md)
 
 ## <span id="toc">目次</span>
 - [14 昨日デパートへ行って、買い物しました](#14-昨日デパートへ行って買い物しました)

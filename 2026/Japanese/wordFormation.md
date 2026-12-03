@@ -3,7 +3,7 @@
 - [語彙](./vocabulary.md)
 - [標準日本語初級](./textElementary.md)
 - [標準日本語中級](./textIntermediate.md)
-- [標準日本語上級](./textAdvanced.md)
+- [標準日本語上級](./text/advanced/README.md)
 
 ## <span id="toc">目次</span>
 - [失う 補う 行う この言葉ら「～なう」と言う形で、何か説があるの？](#失う-補う-行う-この言葉らなうと言う形で何か説があるの)

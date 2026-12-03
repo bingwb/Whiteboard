@@ -3,7 +3,7 @@
 - [語彙](./vocabulary.md)
 - [標準日本語初級](./textElementary.md)
 - [標準日本語中級](./textIntermediate.md)
-- [標準日本語上級](./textAdvanced.md)
+- [標準日本語上級](./text/advanced/README.md)
 
 **擬態語：清音と濁音のニュアンスの違い**
 
