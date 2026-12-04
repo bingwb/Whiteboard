@@ -1,6 +1,6 @@
-# T-SQL 核心语法、函数与高阶分析全总结
+# T-SQL 核心语法、函数、事务与高阶分析全总结
 
-**T-SQL（Transact-SQL）是微软 SQL Server 的核心扩展语言，它在标准 SQL 基础上增加了变量、流程控制、错误处理及丰富的内置函数。**
+**T-SQL（Transact-SQL）是微软 SQL Server 的核心扩展语言，它在标准 SQL 基础上增加了变量、流程控制、事务管理、错误处理及丰富的内置函数。**
 
 ---
 
@@ -127,41 +127,98 @@ WHERE Status = 'Completed';
 
 ---
 
-## 第四部分：编程与流程控制语法（T-SQL 特色）
+## 第四部分：编程、流程控制与事务处理（T-SQL 特色）
 
-T-SQL 支持编写存储过程（Stored Procedure）、触发器（Trigger）和自定义函数（UDF），核心语法如下：
+### 1. 变量与流程控制
+```sql
+-- 1. 变量声明与赋值
+DECLARE @UserCount INT;
+SET @UserCount = 100; -- 或 SELECT @UserCount = COUNT(*) FROM Users;
 
-1. **变量声明与赋值**：
-   ```sql
-   DECLARE @UserCount INT;
-   SET @UserCount = 100; -- 或 SELECT @UserCount = COUNT(*) FROM Users;
-   ```
-2. **条件与循环**：
-   ```sql
-   IF @UserCount > 50
-   BEGIN
-       PRINT '人数达标';
-   END
-   ELSE
-   BEGIN
-       PRINT '人数不足';
-   END
-   -- 循环仅支持 WHILE，没有 FOR 循环
-   ```
-3. **异常捕获（`TRY...CATCH`）**：
-   ```sql
-   BEGIN TRY
-       BEGIN TRANSACTION; -- 开启事务
-       -- 执行核心 SQL 语句
-       COMMIT TRANSACTION;
-   END TRY
-   BEGIN CATCH
-       ROLLBACK TRANSACTION; -- 出错回滚
-       SELECT ERROR_MESSAGE() AS ErrorMsg; -- 获取错误信息
-   END CATCH
-   ```
+-- 2. 条件判断（循环仅支持 WHILE，没有 FOR 循环）
+IF @UserCount > 50
+BEGIN
+    PRINT '人数达标';
+END
+ELSE
+BEGIN
+    PRINT '人数不足';
+END
+```
 
-### 实用技巧
+### 2. 事务处理（Transaction Management）核心语法
+事务用于保证一组 SQL 操作的 **ACID** 特性（要么全部成功，要么全部失败回滚）。
+
+* **基础控制语句**：
+  * `BEGIN TRANSACTION`（或 `BEGIN TRAN`）：显式开启一个事务。
+  * `COMMIT TRANSACTION`（或 `COMMIT TRAN`）：提交事务，永久保存所有修改。
+  * `ROLLBACK TRANSACTION`（或 `ROLLBACK TRAN`）：回滚事务，撤销所有未提交的修改。
+  * `SAVE TRANSACTION 保存点名`：在事务内部设置保存点，支持部分回滚。
+  * `@@TRANCOUNT`：系统全局变量，返回当前连接的活跃事务嵌套层数（`> 0` 表示处于事务中）。
+
+#### 生产环境标准模板：`XACT_ABORT` + `TRY...CATCH`
+在 SQL Server 中，某些运行时错误默认不会自动回滚整个事务，因此强烈建议在存储过程和事务脚本开头加上 **`SET XACT_ABORT ON`**，并配合 `XACT_STATE()` 进行安全回滚：
+
+```sql
+SET XACT_ABORT ON; -- 遇到任何运行时错误自动终止并回滚事务
+
+BEGIN TRY
+    BEGIN TRANSACTION; -- 开启事务
+
+    -- 业务操作1：A账户扣款
+    UPDATE Accounts SET Balance = Balance - 500 WHERE AccountID = 'A';
+
+    -- 可选：设置事务保存点
+    SAVE TRANSACTION Step1_Done;
+
+    -- 业务操作2：B账户加款
+    UPDATE Accounts SET Balance = Balance + 500 WHERE AccountID = 'B';
+
+    -- 全部成功，提交事务
+    COMMIT TRANSACTION;
+    PRINT '转账成功，事务已提交';
+END TRY
+BEGIN CATCH
+    -- XACT_STATE() 状态说明：
+    --  1：事务活跃且可提交/回滚
+    -- -1：事务已损坏（不可提交，必须回滚）
+    --  0：当前没有活跃事务
+    IF XACT_STATE() <> 0
+    BEGIN
+        ROLLBACK TRANSACTION; -- 彻底回滚整个事务
+        -- 若只想回滚到保存点（仅当 XACT_STATE() = 1 时可用）：
+        -- ROLLBACK TRANSACTION Step1_Done; COMMIT TRANSACTION;
+    END
+
+    -- 抛出或记录详细错误信息
+    SELECT
+        ERROR_NUMBER() AS ErrorNumber,
+        ERROR_MESSAGE() AS ErrorMessage,
+        ERROR_LINE() AS ErrorLine;
+END CATCH
+```
+
+### 3. 事务隔离级别（并发控制）
+用于控制并发事务之间的锁行为与读一致性（SQL Server 默认级别为 `READ COMMITTED`）：
+
+```sql
+-- 1. 允许脏读（等同于在所有表上加 WITH (NOLOCK)，并发最高但可能读到未提交数据）
+SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+
+-- 2. 读已提交（SQL Server 默认级别，防止脏读，但可能出现不可重复读）
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+-- 3. 可重复读（防止脏读和不可重复读，但可能出现幻读）
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+
+-- 4. 可序列化（最高隔离级别，完全防止幻读，但锁竞争最激烈）
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+-- 5. 快照隔离（基于行版本控制，读写互不阻塞，需先在数据库级别开启 ALLOW_SNAPSHOT_ISOLATION）
+SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+```
+
+### 4. 实用技巧
 * **临时表**：以单井号 `#TempTable` 开头的是**局部临时表**（仅当前会话可见，断开自动销毁）；以双井号 `##TempTable` 开头的是**全局临时表**。
 * **`NOLOCK` 提示**：`SELECT * FROM Orders WITH (NOLOCK)` 可避免读锁阻塞，提高高并发查询速度（但可能产生脏读，仅适用于统计类非严谨场景）。
 
