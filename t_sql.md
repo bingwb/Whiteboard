@@ -4,7 +4,65 @@
 
 ---
 
-## 第一部分：核心查询与数据操作语法（DML / DQL）
+## 第一部分：基础分组、去重与表复制语法
+
+### 1. 分组与过滤：`GROUP BY` 与 `HAVING`
+* **`GROUP BY`**：按指定列将数据分组，通常配合聚合函数（`COUNT`、`SUM`、`AVG`、`MAX`、`MIN`）使用。
+* **`HAVING`**：对分组聚合后的结果进行条件过滤（**区别**：`WHERE` 在分组前过滤原始行，不能用聚合函数；`HAVING` 在分组后过滤组，可以使用聚合函数）。
+
+```sql
+-- 统计每个部门的员工数和总薪资，仅筛选出总薪资超过 50000 且人数大于 3 人的部门
+SELECT
+    Dept,
+    COUNT(*) AS EmpCount,
+    SUM(Salary) AS TotalSalary
+FROM Employees
+WHERE Status = 'Active'          -- 1. 先过滤在职员工（分组前）
+GROUP BY Dept                    -- 2. 按部门分组
+HAVING SUM(Salary) > 50000       -- 3. 再过滤分组后的汇总结果（分组后）
+   AND COUNT(*) > 3;
+```
+
+### 2. 结果集去重：`DISTINCT`
+* **`DISTINCT`**：去除查询结果中的重复行。作用于 `SELECT` 后面**所有列**的组合；也可以放在聚合函数内部（如 `COUNT(DISTINCT Col)`）统计不重复的个数。
+
+```sql
+-- 1. 去除重复的城市与部门组合
+SELECT DISTINCT City, Dept
+FROM Employees;
+
+-- 2. 统计不重复的下单用户数
+SELECT COUNT(DISTINCT UserID) AS UniqueBuyerCount
+FROM Orders;
+```
+
+### 3. 快速建表与数据备份：`SELECT INTO` 与 `INSERT INTO ... SELECT`
+* **`SELECT INTO`（T-SQL 极常用）**：在查询的同时**自动创建一张新表**（包括表结构和数据类型），并将查询结果写入新表。常用于快速备份或生成临时表（注意：不会复制主键、索引和外键）。
+* **`INSERT INTO ... SELECT`**：向**已经存在**的目标表中批量插入查询结果。
+
+```sql
+-- 1. 快速备份整张表或部分数据到新表（Orders_Backup 必须事先不存在）
+SELECT *
+INTO Orders_Backup
+FROM Orders
+WHERE OrderDate >= '2026-01-01';
+
+-- 2. 仅复制表结构，不复制任何数据（经典技巧：WHERE 1 = 0）
+SELECT *
+INTO Orders_EmptyStructure
+FROM Orders
+WHERE 1 = 0;
+
+-- 3. 将数据追加到已存在的表中（目标表必须事先存在）
+INSERT INTO Orders_Archive (OrderID, UserID, Amount)
+SELECT OrderID, UserID, Amount
+FROM Orders
+WHERE Status = 'Completed';
+```
+
+---
+
+## 第二部分：T-SQL 专属查询与数据操作语法（DML / DQL）
 
 ### 1. 专属查询子句
 * **`TOP (N)` / `TOP (N) PERCENT`**：限制返回的行数（类似 MySQL 的 `LIMIT`）。
@@ -35,7 +93,7 @@
 
 ---
 
-## 第二部分：T-SQL 高频内置函数
+## 第三部分：T-SQL 高频内置函数
 
 ### 1. 空值处理函数（极高频）
 
@@ -69,7 +127,7 @@
 
 ---
 
-## 第三部分：编程与流程控制语法（T-SQL 特色）
+## 第四部分：编程与流程控制语法（T-SQL 特色）
 
 T-SQL 支持编写存储过程（Stored Procedure）、触发器（Trigger）和自定义函数（UDF），核心语法如下：
 
@@ -109,7 +167,7 @@ T-SQL 支持编写存储过程（Stored Procedure）、触发器（Trigger）和
 
 ---
 
-## 第四部分：窗口函数（Window Functions）实战示例
+## 第五部分：窗口函数（Window Functions）实战示例
 
 窗口函数的核心语法是 **`函数名() OVER (PARTITION BY 分组列 ORDER BY 排序列)`**，它能在**不减少原表行数**的前提下，进行分组排名、累计计算或跨行对比。
 
@@ -160,7 +218,7 @@ FROM MonthlyRev;
 
 ---
 
-## 第五部分：行转列（`PIVOT`）与 列转行（`UNPIVOT`）
+## 第六部分：行转列（`PIVOT`）与 列转行（`UNPIVOT`）
 
 ### 1. 行转列：`PIVOT`（多行数据变宽表）
 **场景：** 原表 `StudentScores` 按行存储每科成绩，现需将 `Subject`（科目）转为横向表头。
