@@ -1,0 +1,221 @@
+# T-SQL 核心语法、函数与高阶分析全总结
+
+**T-SQL（Transact-SQL）是微软 SQL Server 的核心扩展语言，它在标准 SQL 基础上增加了变量、流程控制、错误处理及丰富的内置函数。**
+
+---
+
+## 第一部分：核心查询与数据操作语法（DML / DQL）
+
+### 1. 专属查询子句
+* **`TOP (N)` / `TOP (N) PERCENT`**：限制返回的行数（类似 MySQL 的 `LIMIT`）。
+  ```sql
+  SELECT TOP 10 * FROM Orders ORDER BY OrderDate DESC;
+  ```
+* **`OFFSET ... FETCH`**：用于标准分页查询（必须配合 `ORDER BY` 使用）。
+  ```sql
+  SELECT * FROM Orders ORDER BY OrderDate DESC
+  OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY; -- 跳过前20条，取10条
+  ```
+* **`WITH ... AS`（CTE 公用表表达式）**：定义临时结果集，提高复杂查询可读性，并支持递归查询。
+  ```sql
+  WITH SalesCTE AS (
+      SELECT UserID, SUM(Amount) AS Total FROM Orders GROUP BY UserID
+  )
+  SELECT * FROM SalesCTE WHERE Total > 1000;
+  ```
+
+### 2. 专属数据更新与合并
+* **`MERGE`**：根据源表数据，一次性对目标表执行 `INSERT`、`UPDATE` 或 `DELETE`（常用于数据同步）。
+* **`OUTPUT` 子句**：在执行 `INSERT`、`UPDATE`、`DELETE` 时，直接返回受影响的数据行（常用于记录审计日志）。
+  ```sql
+  DELETE FROM Users
+  OUTPUT DELETED.UserID, DELETED.UserName -- 返回被删除的数据
+  WHERE Status = 'Inactive';
+  ```
+
+---
+
+## 第二部分：T-SQL 高频内置函数
+
+### 1. 空值处理函数（极高频）
+
+| 函数 | 语法示例 | 说明 |
+| :--- | :--- | :--- |
+| **`ISNULL()`** | `ISNULL(Phone, '无')` | T-SQL 专属，若第一个参数为 `NULL`，则返回第二个参数。 |
+| **`COALESCE()`** | `COALESCE(Tel1, Tel2, '无')` | ANSI 标准函数，返回参数列表中第一个非 `NULL` 的值。 |
+| **`NULLIF()`** | `NULLIF(A, B)` | 若 `A = B` 则返回 `NULL`，否则返回 `A`（常用于避免除零错误：`X / NULLIF(Y, 0)`）。 |
+
+### 2. 日期与时间函数
+
+| 函数 | 说明 | 示例 |
+| :--- | :--- | :--- |
+| **`GETDATE()`** | 获取当前系统日期和时间 | `SELECT GETDATE()` |
+| **`DATEADD()`** | 在指定日期上加上时间间隔 | `DATEADD(DAY, -7, GETDATE())`（7天前） |
+| **`DATEDIFF()`** | 计算两个日期之间的差值 | `DATEDIFF(DAY, StartDate, EndDate)` |
+| **`FORMAT()`** | 将日期或数字格式化为指定字符串 | `FORMAT(GETDATE(), 'yyyy-MM-dd')` |
+| **`EOMONTH()`** | 返回指定日期所在月份的最后一天 | `EOMONTH(GETDATE())` |
+
+### 3. 字符串处理函数
+* **`LEN(str)`**：返回字符串长度（**注意**：会自动忽略尾部空格）。
+* **`SUBSTRING(str, start, length)`**：截取子字符串（**注意**：T-SQL 索引从 `1` 开始，不是 `0`）。
+* **`CHARINDEX(sub, str)`**：查找子串出现的位置（类似 `INDEXOF`，找不到返回 `0`）。
+* **`STRING_AGG(col, ',')`**：多行字符串拼接（SQL Server 2017+ 支持，类似 MySQL 的 `GROUP_CONCAT`）。
+* **`STRING_SPLIT(str, ',')`**：将字符串按分隔符拆分成单列表。
+
+### 4. 类型转换与条件判断
+* **`CAST(expr AS type)` / `CONVERT(type, expr, [style])`**：数据类型转换。`CONVERT` 额外支持日期样式代码（如 `112` 代表 `yyyyMMdd`）。
+* **`TRY_CAST()` / `TRY_CONVERT()`**：安全转换，转换失败时返回 `NULL` 而不是直接报错。
+* **`IIF(条件, 真值, 假值)`**：简化的三元条件判断（等同于单层 `CASE WHEN`）。
+
+---
+
+## 第三部分：编程与流程控制语法（T-SQL 特色）
+
+T-SQL 支持编写存储过程（Stored Procedure）、触发器（Trigger）和自定义函数（UDF），核心语法如下：
+
+1. **变量声明与赋值**：
+   ```sql
+   DECLARE @UserCount INT;
+   SET @UserCount = 100; -- 或 SELECT @UserCount = COUNT(*) FROM Users;
+   ```
+2. **条件与循环**：
+   ```sql
+   IF @UserCount > 50
+   BEGIN
+       PRINT '人数达标';
+   END
+   ELSE
+   BEGIN
+       PRINT '人数不足';
+   END
+   -- 循环仅支持 WHILE，没有 FOR 循环
+   ```
+3. **异常捕获（`TRY...CATCH`）**：
+   ```sql
+   BEGIN TRY
+       BEGIN TRANSACTION; -- 开启事务
+       -- 执行核心 SQL 语句
+       COMMIT TRANSACTION;
+   END TRY
+   BEGIN CATCH
+       ROLLBACK TRANSACTION; -- 出错回滚
+       SELECT ERROR_MESSAGE() AS ErrorMsg; -- 获取错误信息
+   END CATCH
+   ```
+
+### 实用技巧
+* **临时表**：以单井号 `#TempTable` 开头的是**局部临时表**（仅当前会话可见，断开自动销毁）；以双井号 `##TempTable` 开头的是**全局临时表**。
+* **`NOLOCK` 提示**：`SELECT * FROM Orders WITH (NOLOCK)` 可避免读锁阻塞，提高高并发查询速度（但可能产生脏读，仅适用于统计类非严谨场景）。
+
+---
+
+## 第四部分：窗口函数（Window Functions）实战示例
+
+窗口函数的核心语法是 **`函数名() OVER (PARTITION BY 分组列 ORDER BY 排序列)`**，它能在**不减少原表行数**的前提下，进行分组排名、累计计算或跨行对比。
+
+### 1. 排名函数（分组取 Top N / 去重）
+假设有一张销售表 `Sales (Dept, Employee, Amount)`，我们需要统计每个部门的销售额排名：
+
+```sql
+SELECT
+    Dept,
+    Employee,
+    Amount,
+    -- 1. 连续不重复：1, 2, 3, 4（常用于去重或精确分页）
+    ROW_NUMBER() OVER (PARTITION BY Dept ORDER BY Amount DESC) AS RowNum,
+    -- 2. 跳跃排名：1, 1, 3, 4（并列第1后直接跳到第3）
+    RANK()       OVER (PARTITION BY Dept ORDER BY Amount DESC) AS RankNum,
+    -- 3. 连续可重复：1, 1, 2, 3（并列第1后紧接着第2）
+    DENSE_RANK() OVER (PARTITION BY Dept ORDER BY Amount DESC) AS DenseRankNum
+FROM Sales;
+```
+> **高频技巧（取每组第一名）：** 将上述查询放入 `CTE` 中，外层直接写 `WHERE RowNum = 1` 即可轻松取出每个部门的销冠。
+
+### 2. 偏移函数：`LAG` 与 `LEAD`（计算环比/同比）
+假设有一张月度营收表 `MonthlyRev (YearMonth, Revenue)`，需要对比每个月与上个月的增长差额：
+
+```sql
+SELECT
+    YearMonth,
+    Revenue AS 本月营收,
+    -- LAG(..., 1, 0)：取当前行往前数第1行的值，如果没有则返回默认值 0
+    LAG(Revenue, 1, 0) OVER (ORDER BY YearMonth) AS 上月营收,
+    Revenue - LAG(Revenue, 1, 0) OVER (ORDER BY YearMonth) AS 环比增长额,
+    -- LEAD(..., 1)：取当前行往后数第1行的值（下月营收）
+    LEAD(Revenue, 1) OVER (ORDER BY YearMonth) AS 下月营收
+FROM MonthlyRev;
+```
+
+### 3. 聚合窗口函数（计算累计值与占比）
+```sql
+SELECT
+    YearMonth,
+    Revenue,
+    -- 1. 累计求和（截至当前月的总营收）
+    SUM(Revenue) OVER (ORDER BY YearMonth ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS 累计营收,
+    -- 2. 计算单月占全年总营收的百分比
+    CAST(Revenue * 100.0 / SUM(Revenue) OVER () AS DECIMAL(5, 2)) AS 营收占比百分比
+FROM MonthlyRev;
+```
+
+---
+
+## 第五部分：行转列（`PIVOT`）与 列转行（`UNPIVOT`）
+
+### 1. 行转列：`PIVOT`（多行数据变宽表）
+**场景：** 原表 `StudentScores` 按行存储每科成绩，现需将 `Subject`（科目）转为横向表头。
+
+* **原表数据 (`StudentScores`)：**
+
+  | StudentName | Subject | Score |
+  | :--- | :--- | :--- |
+  | 张三 | 语文 | 85 |
+  | 张三 | 数学 | 92 |
+  | 李四 | 语文 | 78 |
+  | 李四 | 数学 | 88 |
+
+* **T-SQL 实现：**
+  ```sql
+  SELECT StudentName, [语文], [数学], [英语]
+  FROM (
+      -- 子查询只保留：分组列、要转成表头的列、要聚合的值列
+      SELECT StudentName, Subject, Score
+      FROM StudentScores
+  ) AS SourceTable
+  PIVOT (
+      MAX(Score) -- 必须使用聚合函数（如 MAX 或 SUM）
+      FOR Subject IN ([语文], [数学], [英语]) -- 指定要变成列名的具体值
+  ) AS PivotTable;
+  ```
+* **转换结果：**
+
+  | StudentName | 语文 | 数学 | 英语 |
+  | :--- | :--- | :--- | :--- |
+  | 张三 | 85 | 92 | NULL |
+  | 李四 | 78 | 88 | NULL |
+
+### 2. 列转行：`UNPIVOT`（宽表还原为明细行）
+**场景：** 将上面的横向成绩表 `WideScores (StudentName, 语文, 数学, 英语)` 重新还原为纵向明细行。
+
+* **T-SQL 实现：**
+  ```sql
+  SELECT StudentName, Subject, Score
+  FROM WideScores
+  UNPIVOT (
+      Score -- 存放原各列数值的新列名
+      FOR Subject IN ([语文], [数学], [英语]) -- 存放原表头名称的新列名，及要转换的列清单
+  ) AS UnpivotTable;
+  ```
+* **注意：** `UNPIVOT` 会**自动过滤掉值为 `NULL` 的行**（例如上面张三和李四的“英语”为 `NULL`，转换后不会出现在结果中）。
+
+### 3. 通用替代方案：`CASE WHEN`（推荐用于多指标行转列）
+当需要同时转换多个指标（例如同时展示各科“分数”和“等级”），或者不想受限于 `PIVOT` 语法时，使用 `SUM/MAX + CASE WHEN` 最为灵活：
+```sql
+SELECT
+    StudentName,
+    MAX(CASE WHEN Subject = '语文' THEN Score END) AS 语文,
+    MAX(CASE WHEN Subject = '数学' THEN Score END) AS 数学,
+    MAX(CASE WHEN Subject = '英语' THEN Score END) AS 英语
+FROM StudentScores
+GROUP BY StudentName;
+```
