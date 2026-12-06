@@ -14,7 +14,7 @@ using namespace System.IO
 
 $scriptPath = Join-Path $PSScriptRoot '..\Get-IniContent.ps1'
 
-# Invoke script
+# <a id="top"></a>Invoke script
 function Get-IniContent {
     param (
         $Path
@@ -56,7 +56,7 @@ key3=value3
         It 'Ignores comments and blank lines' {
             $iniContent = @"
 ; This is a comment
-# Another comment
+# <a id="top"></a>Another comment
 
 [section]
 key=value

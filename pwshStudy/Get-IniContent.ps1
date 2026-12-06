@@ -63,10 +63,10 @@ Get-Content $Path | ForEach-Object {
 
 return $ini
 
-# Usage example (commented out to avoid execution on import):
-# $iniFile = "C:\path\to\config.ini"
-# $iniData = Get-IniContent -Path $iniFile
+# <a id="top"></a>Usage example (commented out to avoid execution on import):
+# <a id="top"></a>$iniFile = "C:\path\to\config.ini"
+# <a id="top"></a>$iniData = Get-IniContent -Path $iniFile
 #
-# Example:
-# $iniData['default']['username']
-# $iniData['mysection']['key']
+# <a id="top"></a>Example:
+# <a id="top"></a>$iniData['default']['username']
+# <a id="top"></a>$iniData['mysection']['key']

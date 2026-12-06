@@ -1,7 +1,7 @@
-# 日语面试礼貌用语
+# <a id="top"></a>日语面试礼貌用语
 ---
 
-[日语面试 FAQ](./interview_qa.md)
+[日语面试 FAQ](./interview_qa.md#top)
 
 ### 一、确认对方意愿 / 询问是否方便
 

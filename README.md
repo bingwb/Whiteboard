@@ -1,2 +1,2 @@
-- [2026年](2026/README.md)
-- [現場会話](2026/Japanese/ITCommunicatoin/README.md)
+- [2026年](2026/README.md#top)
+- [現場会話](2026/Japanese/ITCommunicatoin/README.md#top)

@@ -1,5 +1,5 @@
-# 類語の使い分け
-- [語彙](./vocabulary.md)
+# <a id="top"></a>類語の使い分け
+- [語彙](./vocabulary.md#top)
 
 ## <span id="toc">目次</span>
 - [出演 演出](#出演-演出)

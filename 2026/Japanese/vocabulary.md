@@ -1,10 +1,10 @@
-# 語彙 あ ア
-- [類語の使い分け](./synonyms.md)
-- [擬態語](./onomatopoeia.md)
-- [語構成・造語法](./wordFormation.md)
-- [標準日本語初級](./textElementary.md)
-- [標準日本語中級](./textIntermediate.md)
-- [標準日本語上級](./text/advanced/README.md)
+# <a id="top"></a>語彙 あ ア
+- [類語の使い分け](./synonyms.md#top)
+- [擬態語](./onomatopoeia.md#top)
+- [語構成・造語法](./wordFormation.md#top)
+- [標準日本語初級](./textElementary.md#top)
+- [標準日本語中級](./textIntermediate.md#top)
+- [標準日本語上級](./text/advanced/README.md#top)
 
 |       | **a** | **i** | **u** | **e** | **o** |
 | :---: | :---: | :---: | :---: | :---: | :---: |

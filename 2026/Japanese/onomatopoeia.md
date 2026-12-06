@@ -1,9 +1,9 @@
-# 擬態語
+# <a id="top"></a>擬態語
 
-- [語彙](./vocabulary.md)
-- [標準日本語初級](./textElementary.md)
-- [標準日本語中級](./textIntermediate.md)
-- [標準日本語上級](./text/advanced/README.md)
+- [語彙](./vocabulary.md#top)
+- [標準日本語初級](./textElementary.md#top)
+- [標準日本語中級](./textIntermediate.md#top)
+- [標準日本語上級](./text/advanced/README.md#top)
 
 **擬態語：清音と濁音のニュアンスの違い**
 

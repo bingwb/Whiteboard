@@ -1,4 +1,4 @@
-# オブジェクト指向プログラミング（OOP）の三大要素（原則）
+# <a id="top"></a>オブジェクト指向プログラミング（OOP）の三大要素（原則）
 
 ### カプセル化
 
@@ -79,4 +79,4 @@ public class Square : IShape
 }
 ```
 
-[日语面试 FAQ](../interview_qa.md)
+[日语面试 FAQ](../interview_qa.md#top)

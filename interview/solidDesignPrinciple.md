@@ -1,6 +1,6 @@
-# SOLID原則
+# <a id="top"></a>SOLID原則
 
-[日语面试 FAQ](../interview_qa.md)
+[日语面试 FAQ](../interview_qa.md#top)
 
 ### <ruby>単一<rp>（</rp><rt>たんいつ</rt><rp>）</rp></ruby>責任の原則
 

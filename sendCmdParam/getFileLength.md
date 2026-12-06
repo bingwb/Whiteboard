@@ -63,7 +63,7 @@ $lineCount = (Get-Content $file.FullName | Measure-Object).Count
 * **极速统计行数：**
 ```powershell
 [System.IO.File]::ReadAllLines("C:\path\to\yourfile.txt").Count
-# 或者更省内存的流式处理：
+# <a id="top"></a>或者更省内存的流式处理：
 [System.IO.File]::ReadLines("C:\path\to\yourfile.txt") | Measure-Object | Select-Object -ExpandProperty Count
 
 ```
@@ -111,7 +111,7 @@ PowerShell 的 `Length` 属性返回的是**字节 (Bytes)**。要转换单位�
 ```powershell
 $file = Get-Item "C:\yourfile.txt"
 
-# 转换为 MiB 并保留两位小数
+# <a id="top"></a>转换为 MiB 并保留两位小数
 $sizeMiB = $file.Length / 1MB
 [Math]::Round($sizeMiB, 2)
 
@@ -126,7 +126,7 @@ $sizeMiB = $file.Length / 1MB
 ```powershell
 $file = Get-Item "C:\Windows\explorer.exe"
 
-# "{0:N2} MiB" 表示：取第0个参数，数值格式(N)，保留2位小数
+# <a id="top"></a>"{0:N2} MiB" 表示：取第0个参数，数值格式(N)，保留2位小数
 "{0:N2} MiB" -f ($file.Length / 1MB)
 "{0:N2} KiB" -f ($file.Length / 1KB)
 
@@ -173,7 +173,7 @@ function Get-FriendlySize {
     else { "$Bytes Bytes" }
 }
 
-# 调用示例
+# <a id="top"></a>调用示例
 Get-FriendlySize (Get-Item "C:\Windows\System32\notepad.exe").Length
 
 ```
@@ -219,13 +219,13 @@ KiB 是以 1024 为单位的？
 在 PowerShell 控制台输入以下命令验证：
 
 ```powershell
-# 看看 1KB 到底是多少字节
+# <a id="top"></a>看看 1KB 到底是多少字节
 1KB
-# 输出: 1024
+# <a id="top"></a>输出: 1024
 
-# 看看 1MB 到底是多少字节
+# <a id="top"></a>看看 1MB 到底是多少字节
 1MB
-# 输出: 1048576 (即 1024 * 1024)
+# <a id="top"></a>输出: 1048576 (即 1024 * 1024)
 
 ```
 
@@ -260,11 +260,11 @@ KiB 是以 1024 为单位的？
 
 ```powershell
 $number = 1234567890
-# "{0:N0}" 会生成 1,234,567,890
+# <a id="top"></a>"{0:N0}" 会生成 1,234,567,890
 $result = "{0:N0}" -f $number -replace ",", "-"
 
 $result
-# 输出: 1-234-567-890
+# <a id="top"></a>输出: 1-234-567-890
 
 ```
 
@@ -277,7 +277,7 @@ $result
 ```powershell
 $number = 9876543210
 $number.ToString("N0") -replace ",", "-"
-# 输出: 9-876-543-210
+# <a id="top"></a>输出: 9-876-543-210
 
 ```
 
@@ -406,8 +406,8 @@ Select-Object -ExpandProperty Count
 ```powershell
 $result = "a","b","c" | Measure-Object
 $result | Get-Member
-# 输出：TypeName: Microsoft.PowerShell.Commands.GenericMeasureInfo
-# 它包含属性：Count, Average, Sum 等
+# <a id="top"></a>输出：TypeName: Microsoft.PowerShell.Commands.GenericMeasureInfo
+# <a id="top"></a>它包含属性：Count, Average, Sum 等
 
 ```
 
@@ -417,7 +417,7 @@ $result | Get-Member
 ```powershell
 $count = "a","b","c" | Measure-Object | Select-Object -ExpandProperty Count
 $count.GetType().Name
-# 输出：Int32
+# <a id="top"></a>输出：Int32
 
 ```
 
@@ -445,9 +445,9 @@ $count.GetType().Name
 
 ```powershell
 $measure = Get-ChildItem | Measure-Object
-# 尝试做加法
+# <a id="top"></a>尝试做加法
 $measure + 1
-# 报错：无法将“GenericMeasureInfo”转换为“System.Int32”
+# <a id="top"></a>报错：无法将“GenericMeasureInfo”转换为“System.Int32”
 
 ```
 
@@ -456,7 +456,7 @@ $measure + 1
 ```powershell
 $count = Get-ChildItem | Measure-Object | Select-Object -ExpandProperty Count
 $count + 1
-# 顺利输出结果，比如 11
+# <a id="top"></a>顺利输出结果，比如 11
 
 ```
 
@@ -467,7 +467,7 @@ $count + 1
 在 PowerShell 中，如果你只是想快速拿到属性值，还有一种更现代（且更短）的写法，效果等同于 `-ExpandProperty`：
 
 ```powershell
-# 使用圆括号包裹命令，然后直接点出属性名
+# <a id="top"></a>使用圆括号包裹命令，然后直接点出属性名
 (Get-Content "file.txt" | Measure-Object).Count
 
 ```

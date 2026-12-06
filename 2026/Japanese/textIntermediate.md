@@ -1,10 +1,10 @@
-# 標準日本語中級
+# <a id="top"></a>標準日本語中級
 
-[ホーム](README.md)
+[ホーム](README.md#top)
 
-- [語彙](./vocabulary.md)
-- [標準日本語初級](./textElementary.md)
-- [標準日本語上級](./text/advanced/README.md)
+- [語彙](./vocabulary.md#top)
+- [標準日本語初級](./textElementary.md#top)
+- [標準日本語上級](./text/advanced/README.md#top)
 
 ## <span id="toc">目次</span>
 - [第２課](#第２課)

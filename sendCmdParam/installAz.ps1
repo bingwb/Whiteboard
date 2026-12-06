@@ -1,4 +1,4 @@
-# Check if Azure CLI is already installed
+# <a id="top"></a>Check if Azure CLI is already installed
 if (Get-Command az -ErrorAction SilentlyContinue) {
     Write-Host "Azure CLI is already installed. Skipping installation."
 } else {
@@ -11,8 +11,8 @@ if (Get-Command az -ErrorAction SilentlyContinue) {
     $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
 }
 
-# Update all installed extensions to latest versions
+# <a id="top"></a>Update all installed extensions to latest versions
 az extension update --all
 
-# Verify installation
+# <a id="top"></a>Verify installation
 az --version

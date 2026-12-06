@@ -1,4 +1,4 @@
-# 日语面试 FAQ
+# <a id="top"></a>日语面试 FAQ
 
 ## <span id="toc">目次</span>
 
@@ -955,8 +955,8 @@ LINQ（Language Integrated Query / 統合言語クエリ）は、C#などの.NET
 ### 付録
 [目次へ](#toc)
 
-- [日语面试礼貌用语](./Interview_polite.md)
-- [オブジェクト指向プログラミング（OOP）の三大要素（原則）](interview/oopDesignPrinciple.md)
-- [GoF（Gang of Four）パターン](interview/designPattern.md)
-- [SOLID原則](interview/solidDesignPrinciple.md)
-- [オブジェクト指向プログラミング（OOP）のベスト実践の原則](interview/bestPracticePrinciple.md)
+- [日语面试礼貌用语](./Interview_polite.md#top)
+- [オブジェクト指向プログラミング（OOP）の三大要素（原則）](interview/oopDesignPrinciple.md#top)
+- [GoF（Gang of Four）パターン](interview/designPattern.md#top)
+- [SOLID原則](interview/solidDesignPrinciple.md#top)
+- [オブジェクト指向プログラミング（OOP）のベスト実践の原則](interview/bestPracticePrinciple.md#top)

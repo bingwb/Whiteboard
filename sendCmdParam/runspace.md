@@ -57,7 +57,7 @@ using (PowerShell ps = PowerShell.Create()) {
 
 ```powershell
 $delegate = { param($msg) Write-Host $msg }
-# 确保 DLL 调用的对象在任务运行期间不会被 GC
+# <a id="top"></a>确保 DLL 调用的对象在任务运行期间不会被 GC
 [GC]::KeepAlive($delegate)
 
 ```
@@ -548,11 +548,11 @@ public class DataProducer
 PowerShell 使用 `Register-ObjectEvent` 来监听 DLL 的事件。当事件触发时，它会在**主线程（或受控的事件队列）**中安全地执行脚本块。
 
 ```powershell
-# 1. 加载 DLL 并创建对象
+# <a id="top"></a>1. 加载 DLL 并创建对象
 Add-Type -Path "YourProject.dll"
 $producer = New-Object DataProducer
 
-# 2. 定义处理逻辑（这就是你原来的委托逻辑）
+# <a id="top"></a>2. 定义处理逻辑（这就是你原来的委托逻辑）
 $action = {
     # 从队列中尝试取出所有数据
     while ($sender.ResultQueue.TryDequeue([ref]$data)) {
@@ -561,17 +561,17 @@ $action = {
     }
 }
 
-# 3. 注册事件监听
-# -SourceIdentifier 给事件起个名字
-# -Action 就是事件触发时执行的 ScriptBlock
+# <a id="top"></a>3. 注册事件监听
+# <a id="top"></a>-SourceIdentifier 给事件起个名字
+# <a id="top"></a>-Action 就是事件触发时执行的 ScriptBlock
 $eventJob = Register-ObjectEvent -InputObject $producer -EventName "DataReady" -SourceIdentifier "MyTaskMonitor" -Action $action
 
-# 4. 启动 C# 的后台任务
+# <a id="top"></a>4. 启动 C# 的后台任务
 $producer.StartWork()
 
 Write-Host "主线程正在运行，异步任务在后台产生数据..."
 
-# 保持脚本运行，直到你手动停止（或任务完成）
+# <a id="top"></a>保持脚本运行，直到你手动停止（或任务完成）
 try {
     while ($true) { Start-Sleep -Seconds 1 }
 } finally {
@@ -660,11 +660,11 @@ public class DataProducer
 在 PowerShell 的 `Register-ObjectEvent` 中，你可以通过自动变量 **`$EventArgs`** 访问到 C# 传过来的对象。
 
 ```powershell
-# 加载并实例化
+# <a id="top"></a>加载并实例化
 Add-Type -Path "YourProject.dll"
 $producer = New-Object DataProducer
 
-# 定义处理脚本块
+# <a id="top"></a>定义处理脚本块
 $action = {
     # $EventArgs 是 PowerShell 自动填充的变量
     # 它对应 C# 中传递的 TaskDataEventArgs 对象
@@ -673,13 +673,13 @@ $action = {
     Write-Host "收到通知: $($data.Message) | 进度: $($data.Progress)% | 时间: $($data.Timestamp.ToString('HH:mm:ss.fff'))" -ForegroundColor Green
 }
 
-# 注册事件
+# <a id="top"></a>注册事件
 $job = Register-ObjectEvent -InputObject $producer -EventName "DataReady" -Action $action -SourceIdentifier "TaskMonitor"
 
-# 启动
+# <a id="top"></a>启动
 $producer.StartWork()
 
-# 循环等待输出（或者做别的事）
+# <a id="top"></a>循环等待输出（或者做别的事）
 try {
     while ($true) { Start-Sleep -Seconds 1 }
 } finally {
@@ -851,11 +851,11 @@ $action = {
 #### 正确做法：使用循环和 `Wait-Event`
 
 ```powershell
-# 1. 启动你的任务（不要用 .Wait()）
+# <a id="top"></a>1. 启动你的任务（不要用 .Wait()）
 $producer.StartWork()
 
-# 2. 检查任务状态的循环
-# 假设你的 producer 有一个 IsBusy 属性，或者你监控任务对象
+# <a id="top"></a>2. 检查任务状态的循环
+# <a id="top"></a>假设你的 producer 有一个 IsBusy 属性，或者你监控任务对象
 while ($producer.IsBusy) {
     # Wait-Event 会暂时挂起脚本，直到有事件触发
     # -Timeout 指定等待多久，如果没有事件就继续循环，防止死循环占用 100% CPU
@@ -878,7 +878,7 @@ Write-Host "所有任务已完成，且事件已处理完毕。"
 如果你的 DLL 方法能返回 `Task` 对象，你可以将其包装成 PowerShell 的 `Job`。
 
 ```powershell
-# 使用类似这样的方式等待，PowerShell 在等待 Job 时仍能处理部分底层事件
+# <a id="top"></a>使用类似这样的方式等待，PowerShell 在等待 Job 时仍能处理部分底层事件
 while (Get-Job -State Running) {
     Start-Sleep -Milliseconds 100
 }
@@ -935,29 +935,29 @@ public class MyRunner {
 $runner = New-Object MyRunner
 $task = $runner.StartWorkAsync()
 
-# 注册你的事件（如前所述）
+# <a id="top"></a>注册你的事件（如前所述）
 Register-ObjectEvent -InputObject $runner -EventName "DataReady" -SourceIdentifier "MyTask" -Action {
     Write-Host "事件触发了: $($EventArgs.Message)"
 }
 
-# --- 模拟 Get-Job / Wait-Job 模式 ---
+# <a id="top"></a>--- 模拟 Get-Job / Wait-Job 模式 ---
 Write-Host "任务已启动，正在等待..."
 
-# 只要 Task 没完成，就持续循环
+# <a id="top"></a>只要 Task 没完成，就持续循环
 while (-not $task.IsCompleted) {
     # 关键：Wait-Event 会在有事件时处理 Action 块
     # 如果 100ms 内没事件，它会超时并继续执行循环，从而检查 Task 状态
     $null = Wait-Event -SourceIdentifier "MyTask" -Timeout 0.1
 }
 
-# 任务完成后，检查是否有异常
+# <a id="top"></a>任务完成后，检查是否有异常
 if ($task.IsFaulted) {
     Write-Error $task.Exception.InnerException.Message
 } else {
     Write-Host "任务圆满完成！"
 }
 
-# 清理
+# <a id="top"></a>清理
 Unregister-Event -SourceIdentifier "MyTask"
 
 ```
@@ -978,14 +978,14 @@ Unregister-Event -SourceIdentifier "MyTask"
 如果你一定要让它出现在 `Get-Job` 的列表里，你可以利用 `ThreadJob` 模块（PowerShell 6+ 默认带，5.1 需安装），它在同一个进程的不同线程中运行。
 
 ```powershell
-# 使用 ThreadJob 包装你的异步调用
+# <a id="top"></a>使用 ThreadJob 包装你的异步调用
 $myThreadJob = Start-ThreadJob -ScriptBlock {
     param($obj)
     $t = $obj.StartWorkAsync()
     $t.Wait() # 在子线程里 Wait 是安全的，不会堵塞主线程
 } -ArgumentList $runner
 
-# 现在你可以使用标准的 Job 指令了
+# <a id="top"></a>现在你可以使用标准的 Job 指令了
 $myThreadJob | Wait-Job  # Wait-Job 在处理期间会允许事件队列运行
 $myThreadJob | Receive-Job
 

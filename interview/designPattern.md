@@ -1,6 +1,6 @@
-# GoF（Gang of Four）パターン
+# <a id="top"></a>GoF（Gang of Four）パターン
 
-[日语面试 FAQ](../interview_qa.md)
+[日语面试 FAQ](../interview_qa.md#top)
 
 ## <span id="toc">目次</span>
 - [生成に関するパターン](#生成に関するパターン)

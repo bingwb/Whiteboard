@@ -12,7 +12,7 @@
 
 using namespace System.IO
 
-# Import the function module
+# <a id="top"></a>Import the function module
 Import-Module (Join-Path $PSScriptRoot '..\Get-IniContent.psm1') -Force
 
 Describe 'Get-IniContent' {
@@ -48,7 +48,7 @@ key3=value3
         It 'Ignores comments and blank lines' {
             $iniContent = @"
 ; This is a comment
-# Another comment
+# <a id="top"></a>Another comment
 
 [section]
 key=value

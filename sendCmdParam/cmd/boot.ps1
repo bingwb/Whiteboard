@@ -30,9 +30,9 @@ Write-Host "Received command parameter: $CmdParam"
 └──
  #>
 
-# Stack for params file path
-# Stack for params value set
-# Merge the params value set
+# <a id="top"></a>Stack for params file path
+# <a id="top"></a>Stack for params value set
+# <a id="top"></a>Merge the params value set
 function Import-Ini {
     param (
         [Parameter(Mandatory)]
