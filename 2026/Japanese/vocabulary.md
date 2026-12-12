@@ -1,4 +1,7 @@
 # <a id="top"></a>語彙 あ ア
+
+[ホーム](README.md)
+
 - [類語の使い分け](./synonyms.md#top)
 - [擬態語](./onomatopoeia.md#top)
 - [語構成・造語法](./wordFormation.md#top)
