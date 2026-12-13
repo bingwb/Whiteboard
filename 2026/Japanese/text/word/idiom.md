@@ -2,6 +2,7 @@
 
 [ホーム](../../README.md) &raquo; [標準日本語語彙](README.md)
 
+1. あたまがいい③・①（頭がいい） **脑子好，聪明** [初１６](../elementary/16.md#voc)
 1. ありがとうございます②・④ **谢谢** [初２](../elementary/02.md#voc)
 1. あるいて②（歩いて） **步行** [初６](../elementary/06.md#voc)
 1. いくら① **多少钱** [初３](../elementary/03.md#voc)
