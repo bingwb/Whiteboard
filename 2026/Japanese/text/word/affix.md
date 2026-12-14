@@ -5,6 +5,7 @@
 1. 〜さん／〜ちゃん／〜君（くん） [初１](../elementary/01.md#voc)
 1. 〜中に（〜じゅうに） [初１７](../elementary/17.md#voc)
 1. 〜中（〜じゅう） [初１０](../elementary/10.md#voc)
+1. 〜以外（〜いがい）／〜方（〜かた） [初２２](../elementary/22.md#voc)
 1. 〜時（〜じ）／〜分（〜ふん）／〜半（〜はん）／〜月（〜がつ）／〜日（〜にち）／〜年（〜ねん）／〜ごろ [初５](../elementary/05.md#voc)
 1. 〜様（〜さま） [初８](../elementary/08.md#voc)
 1. 〜用（〜よう） [初９](../elementary/09.md#voc)
