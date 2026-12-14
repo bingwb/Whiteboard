@@ -2,6 +2,7 @@
 
 [ホーム](../../README.md) &raquo; [標準日本語語彙](README.md)
 
+1. 〜さき（〜先） [初２８](../elementary/28.md#voc)
 1. 〜さん／〜ちゃん／〜君（くん） [初１](../elementary/01.md#voc)
 1. 〜について [初２４](../elementary/24.md#voc)
 1. 〜によって／〜によります [初２３](../elementary/23.md#voc)
