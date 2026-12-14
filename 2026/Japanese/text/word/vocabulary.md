@@ -2,6 +2,9 @@
 
 [ホーム](../../README.md) &raquo; [標準日本語語彙](README.md)
 
+&raquo; [慣用表現](./idiom.md)<br>
+&raquo; [接頭辞・接尾辞](./affix.md)<br>
+
 1. ああ① [叹] **啊** [初９](../elementary/09.md#voc)
 1. あいさつ① [名] **寒暄** [初２６](../elementary/26.md#voc)
 1. アイスクリーム⑤ [名] **冰激凌** [初８](../elementary/08.md#voc)
