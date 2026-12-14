@@ -24,6 +24,7 @@
 1. 〜行き（〜ゆき） [初２７](../elementary/27.md#voc)
 1. 〜製（〜せい）／〜料（〜りょう）／〜費（〜ひ）／〜代（〜だい） [初１６](../elementary/16.md#voc)
 1. 〜過ぎ（〜すぎ） [初２１](../elementary/21.md#voc)
+1. 〜部（〜ぶ） [初３４](../elementary/34.md#voc)
 1. お〜／〜階（〜かい）／〜円（〜えん）／〜曜日（〜ようび） [初３](../elementary/03.md#voc)
 1. ご〜 [初４](../elementary/04.md#voc)
 1. など **等等** [初１１](../elementary/11.md#voc)
