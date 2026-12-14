@@ -2,10 +2,12 @@
 
 [ホーム](../../README.md) &raquo; [標準日本語語彙](README.md)
 
+1. あいさつまわり⑤（あいさつ回り） **寒暄拜访** [初２６](../elementary/26.md#voc)
 1. あたまがいい③・①（頭がいい） **脑子好，聪明** [初１６](../elementary/16.md#voc)
 1. ありがとうございます②・④ **谢谢** [初２](../elementary/02.md#voc)
 1. あるいて②（歩いて） **步行** [初６](../elementary/06.md#voc)
 1. いくら① **多少钱** [初３](../elementary/03.md#voc)
+1. いけない⓪ **不行，不好，不可以** [初２６](../elementary/26.md#voc)
 1. いけません④ **不行，不可以** [初１５](../elementary/15.md#voc)
 1. いまから①（今から） **从现在起** [初１８](../elementary/18.md#voc)
 1. おいくつ⓪ **多大** [初２](../elementary/02.md#voc)
