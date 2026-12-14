@@ -16,6 +16,7 @@
 1. 〜以外（〜いがい） [初２２](../elementary/22.md#voc)
 1. 〜便（〜びん） [初２７](../elementary/27.md#voc)
 1. 〜先（〜さき） [初２８](../elementary/28.md#voc)
+1. 〜斤（〜きん） [初３６](../elementary/36.md#voc)
 1. 〜方（〜かた） [初２２](../elementary/22.md#voc)
 1. 〜時（〜じ）／〜分（〜ふん）／〜半（〜はん）／〜月（〜がつ）／〜日（〜にち）／〜年（〜ねん）／〜ごろ [初５](../elementary/05.md#voc)
 1. 〜曲（〜きょく） [初３５](../elementary/35.md#voc)
