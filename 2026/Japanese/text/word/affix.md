@@ -3,6 +3,7 @@
 [ホーム](../../README.md) &raquo; [標準日本語語彙](README.md)
 
 1. 〜さん／〜ちゃん／〜君（くん） [初１](../elementary/01.md#voc)
+1. 〜によって／〜によります [初２３](../elementary/23.md#voc)
 1. 〜中に（〜じゅうに） [初１７](../elementary/17.md#voc)
 1. 〜中（〜じゅう） [初１０](../elementary/10.md#voc)
 1. 〜以外（〜いがい）／〜方（〜かた） [初２２](../elementary/22.md#voc)
