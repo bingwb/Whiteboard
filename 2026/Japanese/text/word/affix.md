@@ -6,8 +6,10 @@
 &raquo; [慣用表現](./idiom.md)<br>
 
 1. 〜さん／〜ちゃん／〜君（くん） [初１](../elementary/01.md#voc)
+1. 〜つ目（〜つめ） **第〜个** [初３１](../elementary/31.md#voc)
 1. 〜について [初２４](../elementary/24.md#voc)
 1. 〜によって／〜によります [初２３](../elementary/23.md#voc)
+1. 〜メートル **〜米** [初３１](../elementary/31.md#voc)
 1. 〜中に（〜じゅうに） [初１７](../elementary/17.md#voc)
 1. 〜中（〜じゅう） [初１０](../elementary/10.md#voc)
 1. 〜中（〜じゅう） [初２４](../elementary/24.md#voc)
