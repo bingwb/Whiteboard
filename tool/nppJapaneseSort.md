@@ -30,7 +30,7 @@ Scripts 菜单没有刷新（需要重启 Notepad++），或者脚本没有保�
 当你点击 New Script 时，如果手动切换了保存文件夹，PythonScript 就不会在菜单中显示它。请确保 SortJapanese.py 位于以下两个默认目录之一：
 • 用户脚本目录（推荐）： %AppData%\Notepad++\plugins\config\PythonScript\scripts\
 (你可以直接在 Windows 文件资源管理器地址栏粘贴上述路径并回车打开)
-• 全局脚本目录： Notepad++安装目录\plugins\PythonScript\scripts\ `C:\Program Files\Notepad++`
+• 全局脚本目录： Notepad++安装目录\plugins\PythonScript\scripts\ `C:\Program Files\Notepad++\plugins\PythonScript\scripts`
 
 2. 重启 Notepad++ 刷新菜单
 
@@ -56,5 +56,62 @@ import locale; locale.setlocale(locale.LC_COLLATE, 'Japanese_Japan.932'); lines 
 如果你平时高频使用这个功能，还可以顺手给它绑定一个快捷键（在 插件 -> PythonScript -> Configuration 里把 SortJapanese 添加到 Menu items，重启后就能在 设置 -> 管理快捷键 的 Plugin commands 里给它设置组合键了）。
 
 后续如果你需要为这个脚本追加快捷键绑定，或者想扩展忽略空行、倒序排列、按特定分隔符后的假名排序等功能，随时告诉我！
+
+
+改进后的版本：
+
+```py
+import re
+from Npp import editor, notepad
+
+def kana_key(text):
+    if isinstance(text, bytes):
+        text = text.decode('utf-8', 'ignore')
+    # Strip leading numbering (e.g. "1.") and ALL types of spaces
+    clean_text = re.sub(r'^[\s\u3000\xa0]*\d+\.[\s\u3000\xa0]*', u'', text)
+    # Convert Katakana to Hiragana for comparison
+    return u''.join(
+        unichr(ord(c) - 0x60) if 0x30A1 <= ord(c) <= 0x30F6 else c
+        for c in clean_text
+    )
+
+raw_input = notepad.prompt(
+    "Header lines, Footer lines (e.g. 7, 0):",
+    "Sort Japanese Settings",
+    "7, 0"
+)
+
+if raw_input is not None:
+    u_input = raw_input.decode('utf-8', 'ignore').strip()
+    parts = [p for p in re.split(ur'[,\uff0c\s]+', u_input) if p]
+
+    try:
+        header_lines = int(parts[0]) if len(parts) >= 1 else 7
+        footer_lines = int(parts[1]) if len(parts) >= 2 else 0
+    except ValueError:
+        notepad.messageBox("Invalid input. Please enter numbers like: 7, 0", "Sort Japanese")
+        header_lines = -1
+
+    if header_lines >= 0 and footer_lines >= 0:
+        eol = '\r\n' if editor.getEOLMode() == 0 else '\n'
+        lines = editor.getText().splitlines()
+        total = len(lines)
+
+        if total > header_lines + footer_lines:
+            header = lines[:header_lines]
+            body_end = total - footer_lines if footer_lines > 0 else total
+            body = lines[header_lines:body_end]
+            footer = lines[body_end:] if footer_lines > 0 else []
+
+            body.sort(key=kana_key)
+
+            if footer:
+                result = eol.join(header + body) + eol + eol + eol.join(footer)
+            else:
+                result = eol.join(header + body) + eol
+
+            editor.setText(result)
+            notepad.save()
+```
 
 ---
