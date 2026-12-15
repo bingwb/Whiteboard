@@ -2,8 +2,6 @@
 
 [ホーム](../../README.md#top)
 
-[標準日本語中級（レガシー）](../../textIntermediate.md#top)
-
 ## <span id="toc">目次</span>
 - [第１課 出会い 日本の鉄道](01.md#top)
 - [第２課 あいさつ あいさつの時の礼儀](02.md#top)
