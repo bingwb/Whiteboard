@@ -30,7 +30,7 @@ Scripts 菜单没有刷新（需要重启 Notepad++），或者脚本没有保�
 当你点击 New Script 时，如果手动切换了保存文件夹，PythonScript 就不会在菜单中显示它。请确保 SortJapanese.py 位于以下两个默认目录之一：
 • 用户脚本目录（推荐）： %AppData%\Notepad++\plugins\config\PythonScript\scripts\
 (你可以直接在 Windows 文件资源管理器地址栏粘贴上述路径并回车打开)
-• 全局脚本目录： Notepad++安装目录\plugins\PythonScript\scripts\
+• 全局脚本目录： Notepad++安装目录\plugins\PythonScript\scripts\ `C:\Program Files\Notepad++`
 
 2. 重启 Notepad++ 刷新菜单
 
