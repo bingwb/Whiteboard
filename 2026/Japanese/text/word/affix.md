@@ -5,7 +5,10 @@
 &raquo; [語彙](./vocabulary.md)<br>
 &raquo; [慣用表現](./idiom.md)<br>
 
+1. 〜キロ [初４４](../elementary/44.md#voc)
+1. 〜キログラム [初４４](../elementary/44.md#voc)
 1. 〜さん／〜ちゃん／〜君（くん） [初１](../elementary/01.md#voc)
+1. 〜センチ [初４４](../elementary/44.md#voc)
 1. 〜ちょっと [初３７](../elementary/37.md#voc)
 1. 〜つ目（〜つめ） **第〜个** [初３１](../elementary/31.md#voc)
 1. 〜なんか [初４３](../elementary/43.md#voc)
