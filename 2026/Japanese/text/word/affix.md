@@ -17,6 +17,7 @@
 1. 〜メートル **〜米** [初３１](../elementary/31.md#voc)
 1. 〜リットル [初３９](../elementary/39.md#voc)
 1. 〜万里（〜まんり） [初３７](../elementary/37.md#voc)
+1. 〜上（〜じょう） [初４５](../elementary/45.md#voc)
 1. 〜中に（〜じゅうに） [初１７](../elementary/17.md#voc)
 1. 〜中（〜じゅう） [初１０](../elementary/10.md#voc)
 1. 〜中（〜じゅう） [初２４](../elementary/24.md#voc)
