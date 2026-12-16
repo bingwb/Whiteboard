@@ -81,6 +81,7 @@
 1. そういない④（相違ない） **没有区别** [中５](../intermediate/05.md#voc)
 1. そうです① **是（这样）** [初１](../elementary/01.md#voc)
 1. そのせつ③（その節） **那时，那次** [中２](../intermediate/02.md#voc)
+1. そのとおりです③ **是这样，是那样的，的确如此** [中８](../intermediate/08.md#voc)
 1. そのように③ **那样** [中４](../intermediate/04.md#voc)
 1. それはもう④ **可不是嘛，是呀，是啊，那是** [中６](../intermediate/06.md#voc)
 1. そんなに⓪ **那么** [初２１](../elementary/21.md#voc)
