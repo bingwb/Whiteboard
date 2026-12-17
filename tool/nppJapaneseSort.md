@@ -112,6 +112,10 @@ if raw_input is not None:
 
             editor.setText(result)
             notepad.save()
+
+            # Move cursor to the very end of the document and ensure editor focus
+            editor.documentEnd()
+            editor.grabFocus()
 ```
 
 ---
