@@ -118,6 +118,7 @@
 1. 〜ていど（〜程度） **〜左右，约〜** [中３](../intermediate/03.md#voc)
 1. 〜てき（〜的） **〜的** [中１](../intermediate/01.md#voc)
 1. 〜てん（〜店） **〜店** [中１５](../intermediate/15.md#voc)
+1. 〜とう（〜棟） **〜栋，〜幢** [中３０](../intermediate/30.md#voc)
 1. 〜とう（〜頭） [初１３](../elementary/13.md#voc)
 1. 〜とおす（〜通す） **〜彻底，〜结束，〜完** [中２５](../intermediate/25.md#voc)
 1. 〜とおり **〜样，〜那样** [中８](../intermediate/08.md#voc)
