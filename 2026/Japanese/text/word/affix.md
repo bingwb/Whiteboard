@@ -172,6 +172,7 @@
 1. 〜まんり（〜万里） [初３７](../elementary/37.md#voc)
 1. 〜まん（〜万） **〜万** [中２](../intermediate/02.md#voc)
 1. 〜みまん（〜未満） **不满〜，不足〜** [中１４](../intermediate/14.md#voc)
+1. 〜ミリ（〜㎜） **〜毫米** [中３１](../intermediate/31.md#voc)
 1. 〜むき（〜向き） **适合〜** [中１１](../intermediate/11.md#voc)
 1. 〜むけ（〜向け） **适合〜，面向〜** [中１１](../intermediate/11.md#voc)
 1. 〜めいさま（〜名様） **〜位，〜名** [中１０](../intermediate/10.md#voc)
