@@ -1,9 +1,8 @@
-# <ruby>語構成<rp>（</rp><rt>ごこうせい</rt><rp>）</rp></ruby>・<ruby>造語法<rp>（</rp><rt>ぞうごほう</rt><rp>）</rp></ruby>
+# 語構成・造語法
 
-- [語彙](./vocabulary.md#top)
-- [標準日本語初級](./textElementary.md#top)
-- [標準日本語中級](./textIntermediate.md#top)
-- [標準日本語上級](./text/advanced/README.md#top)
+[ホーム](README.md)
+
+&raquo; [語彙](./text/word/vocabulary.md)
 
 ## <span id="toc">目次</span>
 - [叶う 叶える](#叶う-叶える)
