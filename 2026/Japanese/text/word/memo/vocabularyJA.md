@@ -2,6 +2,8 @@
 
 [ホーム](../../../README.md) &raquo; [標準日本語語彙](../README.md)
 
+- [意味](./vocabularyZH.md)<br>
+
 &raquo; [慣用表現](../idiom.md)<br>
 &raquo; [接頭辞・接尾辞](../affix.md)<br>
 
